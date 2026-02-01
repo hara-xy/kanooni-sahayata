@@ -61,6 +61,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
         .logo {
@@ -69,6 +70,16 @@
             font-weight: 700;
             color: var(--primary-color);
             letter-spacing: -0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+            max-width: 250px;
         }
 
         .header-cta {
@@ -80,6 +91,8 @@
             font-weight: 500;
             transition: all 0.3s ease;
             border: 2px solid var(--primary-color);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .header-cta:hover {
@@ -549,6 +562,8 @@
             font-size: 1.5rem;
             transition: transform 0.3s ease;
             color: var(--accent-color);
+            flex-shrink: 0;
+            margin-left: 15px;
         }
 
         .faq-answer {
@@ -640,13 +655,17 @@
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            .header-cta {
-                padding: 10px 20px;
-                font-size: 0.9rem;
+            .header-content {
+                gap: 10px;
             }
 
-            .logo {
-                font-size: 1.4rem;
+            .logo-img {
+                height: 55px;
+            }
+
+            .header-cta {
+                padding: 10px 18px;
+                font-size: 0.85rem;
             }
 
             .hero {
@@ -682,6 +701,17 @@
             }
         }
 
+        @media (max-width: 380px) {
+            .logo-img {
+                height: 45px;
+            }
+
+            .header-cta {
+                padding: 9px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
         /* Smooth Scroll */
         html {
             scroll-behavior: smooth;
@@ -693,7 +723,7 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo">Kanooni Sahayata</div>
+                <img src="kanooni-sahayata.jpeg" alt="Kanooni Sahayata" class="logo-img">
                 <a href="#booking" class="header-cta">Book Consultation</a>
             </div>
         </div>
@@ -871,10 +901,6 @@
                         <label for="mobile">Mobile Number *</label>
                         <input type="tel" id="mobile" name="mobile" required placeholder="+91 XXXXX XXXXX" pattern="[0-9+\s-]{10,15}">
                     </div>
-                    <div class="form-group">
-                        <label for="problem">Describe Your Problem *</label>
-                        <textarea id="problem" name="problem" required placeholder="Please briefly describe what happened and what kind of help you need..."></textarea>
-                    </div>
                     <button type="submit" class="cta-button" style="width: 100%;">Submit & Book Consultation</button>
                     <p class="security-note">Your information is kept confidential.</p>
                 </form>
@@ -911,13 +937,6 @@
                     <div class="benefit-content">
                         <h3>Practical Step-by-Step Guidance</h3>
                         <p>We don't just tell you the law—we guide you on exactly what to do next.</p>
-                    </div>
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-icon">🎯</div>
-                    <div class="benefit-content">
-                        <h3>Focused on Cyber Crime</h3>
-                        <p>Our lawyers specialize in cyber crime cases and understand digital evidence.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
@@ -1004,17 +1023,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>Can I get help filing my cyber crime complaint?</span>
-                        <span class="faq-toggle">▼</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            During the consultation, we'll guide you through the complaint filing process step-by-step. If you need hands-on help with filing, we can discuss additional services after understanding your case.
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -1042,12 +1050,12 @@
             question.addEventListener('click', () => {
                 const faqItem = question.parentElement;
                 const isActive = faqItem.classList.contains('active');
-                
+
                 // Close all FAQ items
                 document.querySelectorAll('.faq-item').forEach(item => {
                     item.classList.remove('active');
                 });
-                
+
                 // Open clicked item if it wasn't active
                 if (!isActive) {
                     faqItem.classList.add('active');
@@ -1058,29 +1066,26 @@
         // Form Submission
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Get form data
+
             const formData = {
                 fullName: document.getElementById('fullName').value,
                 email: document.getElementById('email').value,
-                mobile: document.getElementById('mobile').value,
-                problem: document.getElementById('problem').value
+                mobile: document.getElementById('mobile').value
             };
-            
-            // In a real application, you would send this data to a server
+
             console.log('Form submitted:', formData);
-            
+
             // Hide form and show success message
             this.style.display = 'none';
             document.getElementById('successMessage').classList.add('show');
-            
+
             // Scroll to success message
-            document.getElementById('successMessage').scrollIntoView({ 
-                behavior: 'smooth', 
-                block: 'center' 
+            document.getElementById('successMessage').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
             });
-            
-            // Reset form after 5 seconds (optional)
+
+            // Reset form after 5 seconds
             setTimeout(() => {
                 this.reset();
             }, 5000);
@@ -1100,7 +1105,7 @@
             });
         });
 
-        // Add scroll animation for sections
+        // Scroll animation for sections
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -100px 0px'
@@ -1115,7 +1120,6 @@
             });
         }, observerOptions);
 
-        // Observe all sections for animation
         document.querySelectorAll('section').forEach(section => {
             section.style.opacity = '0';
             section.style.transform = 'translateY(20px)';
